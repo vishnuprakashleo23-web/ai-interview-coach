@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Report - AI Interview Coach</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="navbar">🎯 AI Interview Coach</div>
+
+  <div class="container">
+    <div class="card" style="text-align:center;">
+      <h1>Your Performance Report</h1>
+      <div class="score-circle" id="overallScoreCircle">--</div>
+      <p id="jobRoleLabel" class="muted"></p>
+      <p id="summaryText"></p>
+      <p><strong>Strengths:</strong> <span id="strengthsText"></span></p>
+      <p><strong>Areas to improve:</strong> <span id="weaknessesText"></span></p>
+      <p><strong>Recommendation:</strong> <span id="recommendationText"></span></p>
+    </div>
+
+    <div class="card">
+      <h2>Question-by-Question Breakdown</h2>
+      <div id="qaContainer"></div>
+    </div>
+
+    <div class="btn-row">
+      <a href="/"><button class="secondary">Start New Interview</button></a>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/report.js') }}"></script>
+</body>
+</html>

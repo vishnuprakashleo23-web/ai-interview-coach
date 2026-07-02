@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Interview Coach</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="navbar">🎯 AI Interview Coach</div>
+
+  <div class="container">
+    <div class="card">
+      <h1>Start Your Mock Interview</h1>
+      <p class="muted">Enter a job role and optionally upload your resume. Our AI will generate tailored interview questions — including a coding round — and evaluate your answers in real time.</p>
+
+      <form id="setupForm">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+
+        <label for="job_role">Target Job Role *</label>
+        <input type="text" id="job_role" name="job_role" placeholder="e.g. Backend Developer, Data Analyst" required>
+
+        <label for="resume">Upload Resume (PDF or TXT, optional)</label>
+        <input type="file" id="resume" name="resume" accept=".pdf,.txt">
+
+        <div class="btn-row">
+          <button type="submit" id="startBtn">Generate Interview →</button>
+        </div>
+      </form>
+      <p id="statusMsg" class="muted"></p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('setupForm');
+    const startBtn = document.getElementById('startBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      startBtn.disabled = true;
+      statusMsg.textContent = "Generating your personalized questions with Gemini... this can take a few seconds.";
+
+      const formData = new FormData(form);
+
+      try {
+        const res = await fetch('/api/start_session', { method: 'POST', body: formData });
+        const data = await res.json();
+
+        if (!res.ok) {
+          statusMsg.textContent = "Error: " + (data.error || "something went wrong.");
+          startBtn.disabled = false;
+          return;
+        }
+
+        sessionStorage.setItem('questions', JSON.stringify(data.questions));
+        sessionStorage.setItem('session_id', data.session_id);
+        window.location.href = '/interview';
+      } catch (err) {
+        statusMsg.textContent = "Network error: " + err.message;
+        startBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
